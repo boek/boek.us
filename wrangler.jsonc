@@ -1,16 +1,23 @@
 {
 	"main": "dist/_worker.js/index.js",
 	"name": "",
-  "compatibility_date": "2025-12-19",
-  "compatibility_flags": [
-    "nodejs_compat",
-    "global_fetch_strictly_public"
-  ],
+	"compatibility_date": "2025-12-19",
+	"compatibility_flags": [
+		"nodejs_compat",
+		"global_fetch_strictly_public"
+	],
 	"assets": {
 		"binding": "ASSETS",
 		"directory": "./dist"
 	},
 	"observability": {
-    "enabled": true
-  }
+		"enabled": true
+	},
+	"d1_databases": [
+		{
+			"binding": "boek_prod",
+			"database_name": "boek-prod",
+			"database_id": "c7f3f673-c77e-4668-9508-605066497db6"
+		}
+	]
 }
