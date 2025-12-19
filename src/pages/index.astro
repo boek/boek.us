@@ -1,5 +1,18 @@
 ---
 import '../styles/global.css'
+
+import { desc } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/d1";
+import { linkShare } from "../schema";
+
+const db = drizzle(Astro.locals.runtime.env.boek_prod);
+console.log(Astro.locals.runtime.env.boek_prod);
+console.log("----------------------")
+console.log(db);
+const links = await db
+	.select()
+	.from(linkShare)
+	.orderBy(desc(linkShare.created));
 ---
 
 <html lang="en">
@@ -13,5 +26,14 @@ import '../styles/global.css'
 	<body>
 		<div class="bg-red-500">hello</div>
 		<h1>Astro</h1>
+		<ul>
+			{
+				links.map((link) => (
+					<li>
+						<a href={link.url}>{link.title}</a>
+					</li>
+				))
+			}
+		</ul>
 	</body>
 </html>
